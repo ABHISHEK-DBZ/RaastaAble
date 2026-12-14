@@ -27,8 +27,8 @@ firestore-debug.log
 .firebase/
 .kotlin/
 video/.hyperframes/
-video/node_modules/
-video/.bin/
-video/raastaable-explainer.mp4
+video/
+web/
+AGENTS.md
 /*.mp4
 /*.mov
