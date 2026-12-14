@@ -1,0 +1,82 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default-deny everything not explicitly matched
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isValidLatLon(lat, lon) {
+      return lat is number && lon is number && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180;
+    }
+
+    // Private user & mobility profile
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() > 0
+        && request.resource.data.displayName.size() <= 80
+        && request.resource.data.updatedAtUtc is int;
+      allow delete: if isOwner(uid);
+    }
+
+    // Private user observations (never readable by other clients)
+    match /observations/{observationId} {
+      allow read: if isSignedIn() && resource.data.ownerUid == request.auth.uid;
+      allow create: if isSignedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.id == observationId
+        && request.resource.data.barrierType in [
+          'blocked_footpath',
+          'broken_surface',
+          'stairs_or_high_kerb',
+          'missing_or_unusable_ramp',
+          'construction_obstruction',
+          'other'
+        ]
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 1000
+        && isValidLatLon(request.resource.data.latitude, request.resource.data.longitude)
+        && request.resource.data.geohash is string
+        && request.resource.data.geohash.size() >= 4
+        && request.resource.data.isPublicSubmission is bool
+        && request.resource.data.imageUploadConsented is bool
+        && request.resource.data.createdAtUtc is int
+        && request.resource.data.updatedAtUtc is int;
+      allow update: if isSignedIn()
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.id == observationId;
+      allow delete: if isSignedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // Public reports: read-only for clients; created/updated only by trusted Cloud Functions
+    match /publicReports/{reportId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Route segments: read-only for clients
+    match /routeSegments/{segmentId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Model versions: read-only metadata
+    match /modelVersions/{modelVersionId} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

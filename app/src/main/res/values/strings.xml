@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">RaastaAble</string>
+    <string name="osm_attribution">Map data © OpenStreetMap contributors</string>
+</resources>

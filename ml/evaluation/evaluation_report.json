@@ -1,0 +1,83 @@
+{
+  "dataset": "Project Sidewalk (MIT License, Hugging Face validator splits)",
+  "train_samples": 399,
+  "val_samples": 100,
+  "test_samples": 100,
+  "model_architecture": "MobileNetV3Small (224x224x3, TFLite dynamic-range quantized)",
+  "model_size_bytes": 1135968,
+  "sha256": "d033be7dee42726b1a39dea66e008f70873536c03dc96c44755397eccc655aed",
+  "cpu_mean_latency_ms": 12.72,
+  "cpu_p95_latency_ms": 14.61,
+  "classification_report": {
+    "blocked_footpath": {
+      "precision": 0.5625,
+      "recall": 0.36,
+      "f1-score": 0.43902439024390244,
+      "support": 25.0
+    },
+    "broken_surface": {
+      "precision": 0.3548387096774194,
+      "recall": 0.44,
+      "f1-score": 0.39285714285714285,
+      "support": 25.0
+    },
+    "missing_or_unusable_ramp": {
+      "precision": 0.6428571428571429,
+      "recall": 0.72,
+      "f1-score": 0.6792452830188679,
+      "support": 25.0
+    },
+    "accessible_curb_ramp": {
+      "precision": 0.84,
+      "recall": 0.84,
+      "f1-score": 0.84,
+      "support": 25.0
+    },
+    "accuracy": 0.59,
+    "macro avg": {
+      "precision": 0.6000489631336405,
+      "recall": 0.59,
+      "f1-score": 0.5877817040299783,
+      "support": 100.0
+    },
+    "weighted avg": {
+      "precision": 0.6000489631336405,
+      "recall": 0.59,
+      "f1-score": 0.5877817040299783,
+      "support": 100.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      9,
+      13,
+      2,
+      1
+    ],
+    [
+      5,
+      11,
+      6,
+      3
+    ],
+    [
+      2,
+      5,
+      18,
+      0
+    ],
+    [
+      0,
+      2,
+      2,
+      21
+    ]
+  ],
+  "classes": [
+    "blocked_footpath",
+    "broken_surface",
+    "missing_or_unusable_ramp",
+    "accessible_curb_ramp"
+  ],
+  "evaluated_at_utc": 1797245607
+}

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="RaastaAble — Offline-first, AI-assisted accessibility navigation for Indian urban streets." />
+  <title>RaastaAble — Every Journey Should Be Accessible</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Custom Desktop Cursor (pointer: fine only) -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="RaastaAble Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="4.5" r="2" />
+            <path d="M10 9h4l2 5h3" />
+            <path d="M9 13a5 5 0 1 0 6.5 4.7" />
+          </svg>
+        </span>
+        <span>RaastaAble</span>
+      </a>
+
+      <nav class="nav-center" aria-label="Primary">
+        <a href="#home" class="is-active">Home</a>
+        <a href="#film">Showcase</a>
+        <a href="#tour">3D Tour</a>
+        <a href="#map-experience">Map</a>
+      </nav>
+
+      <div class="nav-right">
+        <a href="#get-started" class="btn btn-primary btn-sm btn-magnetic">Get Started</a>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+      <a href="#home">Home</a>
+      <a href="#film">Showcase</a>
+      <a href="#tour">3D Tour</a>
+      <a href="#map-experience">Map</a>
+      <a href="#get-started" class="btn btn-primary">Get Started</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero: Physics Particles + Typewriter + Damped Spring 3D Phone + Nano Banana B-Roll -->
+    <section class="hero" id="home">
+      <canvas class="particle-canvas" id="particleCanvas" aria-hidden="true"></canvas>
+      <div class="container hero-center">
+        <span class="hero-kicker" data-reveal>Rethinking accessibility</span>
+        <h1 class="hero-title" data-reveal>
+          Every Journey Should Be <span class="hero-emphasis">Accessible</span>.
+        </h1>
+        <p class="hero-typewriter" id="heroTypewriter" data-phrases="Scan barriers with LiteRT.|Score routes by slope & kerbs.|Navigate offline in Room v2.">
+          Scan barriers with LiteRT.
+        </p>
+        <div class="hero-actions" data-reveal>
+          <a href="#tour" class="btn btn-primary btn-magnetic">Explore 3D Tour</a>
+          <a href="#film" class="btn btn-secondary btn-magnetic">Watch Showcase Film</a>
+        </div>
+
+        <div class="hero-stage-wrap" id="heroStage">
+          <div class="float-broll float-left" id="floatLeft" data-reveal>
+            <div class="broll-img-wrap">
+              <img src="assets/hero-street-ramp.jpg" alt="Accessible Indian footpath ramp" class="broll-thumb" />
+            </div>
+            <div class="broll-meta">
+              <span class="tag-mint">Step-free ramp</span>
+              <strong>92 / 100</strong>
+            </div>
+            <div class="broll-detail">Tactile paving &bull; Gentle 2% slope</div>
+          </div>
+
+          <div class="phone-3d" id="heroPhone" aria-label="Interactive RaastaAble Phone Preview">
+            <div class="phone-bezel">
+              <div class="phone-camera" aria-hidden="true"></div>
+              <div class="phone-screen">
+                <div class="app-mock">
+                  <div class="mock-top">
+                    <span>RaastaAble</span>
+                    <span>Offline Ready</span>
+                  </div>
+                  <div class="mock-tiles">
+                    <button type="button" class="tile tile-mint is-selected" data-badge="Verified Ramp" data-title="Ramp North (92/100)" data-meta="165 m &bull; Slope 2% &bull; Usable curb ramp">
+                      <strong>Route</strong>
+                      <span>Step-free</span>
+                    </button>
+                    <button type="button" class="tile tile-mist" data-badge="LiteRT Vision" data-title="4 Barrier Classes" data-meta="1.08 MB &bull; 12.72 ms CPU inference">
+                      <strong>Scan</strong>
+                      <span>On-device</span>
+                    </button>
+                    <button type="button" class="tile tile-amber" data-badge="Room v2" data-title="Saved Offline" data-meta="Queued safely for Firebase sync">
+                      <strong>Report</strong>
+                      <span>Local first</span>
+                    </button>
+                    <button type="button" class="tile tile-ivory" data-badge="Community" data-title="Corridor Checked" data-meta="Moderated via Cloud Functions">
+                      <strong>Verify</strong>
+                      <span>Shared map</span>
+                    </button>
+                  </div>
+                  <div class="mock-preview" id="heroPreviewCard">
+                    <span class="tag-mint" id="heroPreviewBadge">Verified Ramp</span>
+                    <strong id="heroPreviewTitle">Ramp North (92/100)</strong>
+                    <span class="mock-sub" id="heroPreviewMeta">165 m &bull; Slope 2% &bull; Usable curb ramp</span>
+                  </div>
+                </div>
+              </div>
+              <div class="phone-bar" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="float-broll float-right" id="floatRight" data-reveal>
+            <div class="broll-img-wrap">
+              <img src="assets/ai-vision-street.jpg" alt="Sidewalk kerb edge scan" class="broll-thumb" />
+            </div>
+            <div class="broll-meta">
+              <span class="tag-amber">LiteRT Scan</span>
+              <strong>12.72 ms</strong>
+            </div>
+            <div class="broll-detail">On-device MobileNetV3Small &bull; 1.08 MB</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HyperFrames 60fps Showcase Film -->
+    <section class="section section-white" id="film">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2>Accessibility, Designed Around People.</h2>
+          <p>Motion-graphic product walkthrough built with HyperFrames and real Indian street visuals.</p>
+        </div>
+        <div class="film-frame" data-reveal>
+          <video src="assets/raastaable-promo.mp4" controls playsinline preload="metadata" poster="assets/hero-street-ramp.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" aria-label="RaastaAble 50-second explainable product demo video"></video>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll-Driven Font Color Reveal (Deep Charcoal Editorial Band) -->
+    <section class="narrative-band">
+      <div class="container">
+        <p class="scroll-color-text" id="scrollColorText">
+          Standard maps ignore kerbs and stairs. RaastaAble scores every street honestly and marks unverified stretches as Unknown.
+        </p>
+      </div>
+    </section>
+
+    <!-- Sticky 3D Phone Scroll Tour -->
+    <section class="tour-section" id="tour" data-active-step="0">
+      <div class="container tour-grid">
+        <div class="tour-sticky">
+          <div class="phone-3d" id="tourPhone">
+            <div class="phone-bezel">
+              <div class="phone-camera" aria-hidden="true"></div>
+              <div class="phone-screen">
+                <div class="tour-screen is-active" data-step="0">
+                  <div class="ts-center">
+                    <div class="ts-badge">RaastaAble</div>
+                    <h3>Dual-Encoded Status</h3>
+                    <div class="ts-tags">
+                      <span class="tag-mint">Verified Accessible</span>
+                      <span class="tag-amber">Temporarily Blocked</span>
+                      <span class="tag-charcoal">Unknown</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tour-screen" data-step="1">
+                  <div class="ts-scan">
+                    <div class="ts-scan-view">
+                      <div class="ts-scan-line" aria-hidden="true"></div>
+                      <div class="ts-bbox">missing_or_unusable_ramp &bull; 12.72 ms</div>
+                    </div>
+                    <div class="ts-scan-foot">MobileNetV3Small &bull; Manual fallback ready</div>
+                  </div>
+                </div>
+
+                <div class="tour-screen" data-step="2">
+                  <div class="ts-route">
+                    <strong>Accessible Route &bull; 92 / 100</strong>
+                    <svg viewBox="0 0 220 130" class="ts-svg" aria-hidden="true">
+                      <path d="M24,105 L78,76 L138,84 L196,26" fill="none" stroke="#DCE3E1" stroke-width="6" stroke-linecap="round" />
+                      <path class="route-draw-path" d="M24,105 L78,76 L138,84 L196,26" fill="none" stroke="#006B66" stroke-width="6" stroke-linecap="round" />
+                      <circle cx="24" cy="105" r="7" fill="#17232D" />
+                      <circle cx="196" cy="26" r="7" fill="#006B66" />
+                    </svg>
+                    <div class="ts-stat">Usable Ramps: 2 &bull; Stairs: 0</div>
+                  </div>
+                </div>
+
+                <div class="tour-screen" data-step="3">
+                  <div class="ts-offline">
+                    <span class="tag-mint">Room v2 Local Truth</span>
+                    <h3>Saved Offline</h3>
+                    <p>Syncs idempotently to Firebase when internet returns.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="phone-bar" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tour-steps-wrap">
+          <div class="tour-spine" aria-hidden="true">
+            <div class="tour-spine-fill" id="tourSpineFill"></div>
+          </div>
+          <div class="tour-steps">
+            <article class="tour-step is-active" data-step="0">
+              <span class="step-num">01</span>
+              <h3>Dual-Encoded Clarity</h3>
+              <p>Color, shape, and label together. Guest mode opens immediately.</p>
+            </article>
+            <article class="tour-step" data-step="1">
+              <span class="step-num">02</span>
+              <h3>On-Device LiteRT Scan</h3>
+              <p>1.08 MB quantized model runs offline with manual fallback.</p>
+            </article>
+            <article class="tour-step" data-step="2">
+              <span class="step-num">03</span>
+              <h3>Wheelchair Route Scoring</h3>
+              <p>Evaluates slope, kerbs, ramps, and observation freshness.</p>
+            </article>
+            <article class="tour-step" data-step="3">
+              <span class="step-num">04</span>
+              <h3>Offline Room + Sync</h3>
+              <p>Reports persist locally and queue safely for cloud sync.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Map Experience -->
+    <section class="section section-white" id="map-experience">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2>Find Your Way. On Your Terms.</h2>
+          <p>Switch between illustrative route options to see how barriers affect path selection.</p>
+        </div>
+
+        <div class="map-exp-grid">
+          <div class="map-board" data-reveal>
+            <svg class="map-svg" viewBox="0 0 600 300" aria-label="Illustrative accessibility map">
+              <path d="M40,55 L560,55 M40,150 L560,150 M40,245 L560,245 M120,25 L120,275 M320,25 L320,275 M490,25 L490,275" stroke="#DCE3E1" stroke-width="12" stroke-linecap="round" />
+              <path id="mapActivePath" class="map-route-line" d="M80,245 L120,245 L120,150 L320,150 L320,55 L510,55" fill="none" stroke="#006B66" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="80" cy="245" r="9" fill="#17232D" />
+              <circle cx="510" cy="55" r="9" fill="#006B66" />
+              <rect x="308" y="233" width="24" height="24" rx="4" fill="#D99735" />
+            </svg>
+          </div>
+
+          <div class="map-controls" data-reveal>
+            <div class="route-tabs" role="tablist" aria-label="Illustrative route modes">
+              <button type="button" class="route-tab is-active" data-mode="accessible">Most Accessible</button>
+              <button type="button" class="route-tab" data-mode="shortest">Shortest</button>
+              <button type="button" class="route-tab" data-mode="alt">Alternative</button>
+            </div>
+            <h3 id="mapRouteTitle">Most Accessible Corridor</h3>
+            <p id="mapRouteDesc">Prioritizes usable curb ramps, gentle slopes, and zero stairs.</p>
+            <p class="map-disclaimer">Illustrative demo data; not live real-time street verification.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Human Community Band -->
+    <section class="section section-mist">
+      <div class="container community-grid">
+        <div class="community-photo" data-reveal>
+          <img src="assets/community-wheelchair.jpg" alt="Person in a manual wheelchair moving independently along a sunlit urban plaza footpath" loading="lazy" />
+        </div>
+        <div class="community-copy" data-reveal>
+          <h2>Built for Independence.</h2>
+          <p>Private observations stay on-device unless you explicitly opt into server-moderated public sharing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section section-white" id="get-started">
+      <div class="container">
+        <div class="final-cta" data-reveal>
+          <svg class="cta-route-bg" viewBox="0 0 900 320" fill="none" aria-hidden="true">
+            <path d="M40,260 C220,260 280,80 460,140 C640,200 720,60 860,60" stroke="#DDF2ED" stroke-width="3" stroke-dasharray="8 8" />
+          </svg>
+          <h2>Let's Make Every Journey Count.</h2>
+          <p>Be part of a more accessible world. Discover a better way to move.</p>
+          <a href="../app/build/outputs/apk/debug/app-debug.apk" class="btn btn-primary btn-magnetic" download>Get Started (Android APK)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>&copy; 2026 RaastaAble &mdash; Kotlin, Compose, LiteRT, Room &amp; Firebase</span>
+      <div class="footer-links">
+        <a href="../PRIVACY.md">Privacy Policy</a>
+        <a href="../SECURITY.md">Terms &amp; Security</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

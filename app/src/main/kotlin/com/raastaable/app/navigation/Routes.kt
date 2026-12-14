@@ -1,0 +1,25 @@
+package com.raastaable.app.navigation
+
+object Routes {
+    const val SPLASH = "splash"
+    const val ONBOARDING = "onboarding"
+    const val WELCOME = "welcome"
+    const val LOGIN = "login"
+    const val REGISTER = "register"
+    const val FORGOT_PASSWORD = "forgot_password"
+    const val ACCESSIBILITY_PROFILE = "accessibility_profile"
+    const val HOME = "home"
+    const val CAMERA_SCANNER = "camera_scanner"
+    const val DETECTION_RESULTS = "detection_results"
+    const val REPORT_BARRIER = "report_barrier"
+    const val MAP = "map"
+    const val ROUTE_PLANNER = "route_planner"
+    const val ROUTE_DETAILS = "route_details"
+    const val HISTORY = "history"
+    const val NOTIFICATIONS = "notifications"
+    const val PROFILE = "profile"
+    const val SETTINGS = "settings"
+    const val PRIVACY_PERMISSIONS = "privacy_permissions"
+    const val OFFLINE_SYNC = "offline_sync"
+    const val MODEL_INFO = "model_info"
+}

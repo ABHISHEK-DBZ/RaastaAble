@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RaastaAble — 90s Hackathon Demo Film</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F6F9F8;
+      --ink: #121C22;
+      --muted: #4C5B66;
+      --emerald: #00875A;
+      --teal: #006B66;
+      --mint: #E2F5EE;
+      --amber: #C9821E;
+      --amber-bg: #FDF4E6;
+      --border: rgba(18, 28, 34, 0.10);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #composition {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .bg-mesh {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(0, 135, 90, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 135, 90, 0.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+      pointer-events: none;
+    }
+
+    /* Top Chrome */
+    #top-chrome {
+      position: absolute;
+      top: 38px;
+      left: 72px;
+      right: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 40;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px 22px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(18, 28, 34, 0.06);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--emerald);
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .brand-name {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--teal);
+      box-shadow: 0 8px 24px rgba(18, 28, 34, 0.06);
+    }
+
+    .chapter-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    /* Shared Scene Layout */
+    .scene {
+      position: absolute;
+      inset: 0;
+      padding: 128px 72px 146px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 64px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    h1, h2 {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.07;
+      color: var(--ink);
+    }
+
+    h1 { font-size: 56px; }
+    h2 { font-size: 50px; }
+
+    .emerald { color: var(--emerald); }
+
+    .lead {
+      margin-top: 22px;
+      font-size: 25px;
+      line-height: 1.45;
+      color: var(--muted);
+      max-width: 660px;
+    }
+
+    .photo-frame {
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 64px rgba(18, 28, 34, 0.13);
+      position: relative;
+      background: var(--surface);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Scene 2: 4 Barrier Labels */
+    .barrier-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      flex: 1;
+    }
+
+    .barrier-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 16px 36px rgba(18, 28, 34, 0.06);
+    }
+
+    .barrier-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--amber-bg);
+      color: #8F580A;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .barrier-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .barrier-sub {
+      font-size: 18px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Scene 3: Logo Reveal + Phone Mockup */
+    .logo-hero {
+      width: 88px;
+      height: 88px;
+      border-radius: 24px;
+      background: var(--emerald);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-family: 'Manrope', sans-serif;
+      font-size: 46px;
+      font-weight: 800;
+      margin-bottom: 24px;
+      box-shadow: 0 20px 44px rgba(18, 28, 34, 0.14);
+    }
+
+    .phone-frame {
+      width: 440px;
+      background: #121C22;
+      border-radius: 44px;
+      padding: 14px;
+      box-shadow: 0 36px 80px rgba(18, 28, 34, 0.20);
+    }
+
+    .phone-inner {
+      background: #FFFFFF;
+      border-radius: 32px;
+      overflow: hidden;
+      height: 610px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Scene 4: AI Scanner + Pipeline */
+    .scanner-box {
+      flex: 1.05;
+      height: 640px;
+      border-radius: 30px;
+      overflow: hidden;
+      position: relative;
+      border: 2px solid var(--ink);
+      background: #0E161B;
+      box-shadow: 0 28px 68px rgba(18, 28, 34, 0.16);
+    }
+
+    .scanner-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.92;
+    }
+
+    .scan-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #00D084, transparent);
+      top: 40px;
+    }
+
+    .det-box {
+      position: absolute;
+      border: 3px solid;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.12);
+    }
+
+    .det-box.kerb { top: 44%; left: 12%; width: 38%; height: 32%; border-color: #E09A2E; }
+    .det-box.footpath { top: 28%; left: 54%; width: 34%; height: 38%; border-color: #00B87A; }
+
+    .det-label {
+      position: absolute;
+      top: -34px;
+      left: -3px;
+      padding: 5px 12px;
+      border-radius: 8px 8px 8px 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .det-box.kerb .det-label { background: #8F580A; }
+    .det-box.footpath .det-label { background: #006B66; }
+
+    .pipeline-col {
+      flex: 0.95;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pipe-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 12px 28px rgba(18, 28, 34, 0.05);
+    }
+
+    .pipe-num {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--emerald);
+      background: var(--mint);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    /* Scene 5 & 6: Map & Routes */
+    .map-panel {
+      flex: 1.1;
+      height: 620px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 26px 60px rgba(18, 28, 34, 0.09);
+    }
+
+    .legend-row {
+      display: flex;
+      gap: 18px;
+    }
+
+    .legend-chip {
+      flex: 1;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+
+    .route-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .r-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .r-card.best {
+      border: 2px solid var(--emerald);
+      background: #F2FBF7;
+    }
+
+    /* Scene 7: Offline-First + Sync */
+    .sync-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 32px;
+    }
+
+    .sync-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 34px 30px;
+      box-shadow: 0 20px 44px rgba(18, 28, 34, 0.07);
+    }
+
+    .sync-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--emerald);
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    /* Scene 8: Closing */
+    .closing-badges {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .pill-cta {
+      padding: 16px 28px;
+      border-radius: 999px;
+      background: var(--emerald);
+      color: #FFFFFF;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 16px 36px rgba(18, 28, 34, 0.14);
+    }
+
+    .pill-event {
+      padding: 16px 26px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    /* Lower-Third Caption Bar */
+    #caption-bar {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      bottom: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      z-index: 50;
+    }
+
+    .caption-box {
+      flex: 1;
+      background: rgba(18, 28, 34, 0.93);
+      color: #FFFFFF;
+      padding: 18px 28px;
+      border-radius: 18px;
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.35;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 16px 40px rgba(18, 28, 34, 0.18);
+    }
+
+    .progress-track {
+      width: 240px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(18, 28, 34, 0.12);
+      overflow: hidden;
+    }
+
+    #progress-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--emerald);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div id="composition" data-composition-id="main" data-width="1920" data-height="1080" data-start="0" data-duration="90">
+    <div class="bg-mesh"></div>
+    <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="90" preload="auto"></audio>
+
+    <header id="top-chrome" class="clip" data-start="0" data-duration="90">
+      <div class="brand-pill">
+        <div class="brand-mark">R</div>
+        <div class="brand-name">RaastaAble</div>
+      </div>
+      <div class="chapter-pill">
+        <span class="chapter-dot"></span>
+        <span id="stage-label">01 / Every Journey Should Be Accessible</span>
+      </div>
+    </header>
+
+    <!-- SCENE 1: Opening (00:00 - 00:08) -->
+    <section id="scene-1" class="scene clip" data-start="0" data-duration="8">
+      <div style="flex: 1;">
+        <h1>Every journey should be <span class="emerald">accessible</span>.</h1>
+        <p class="lead">
+          For millions navigating urban streets, a simple trip begins with one question: can I get there safely?
+        </p>
+      </div>
+      <div class="photo-frame" style="flex: 1; height: 640px;">
+        <img id="s1-img" src="assets/hero-street-ramp.jpg" alt="Wheelchair user approaching an Indian urban footpath" />
+      </div>
+    </section>
+
+    <!-- SCENE 2: The Problem (00:08 - 00:18) -->
+    <section id="scene-2" class="scene clip" data-start="8" data-duration="10">
+      <div style="flex: 0.85;">
+        <h2>But not every route is <span class="emerald">accessible</span>.</h2>
+        <p class="lead">
+          Standard navigation shows distance and turns, yet hides the physical barriers along the footpath.
+        </p>
+      </div>
+      <div class="barrier-grid">
+        <div id="b-card-1" class="barrier-card">
+          <span class="barrier-tag">BARRIER 01</span>
+          <div class="barrier-title">Broken Footpath</div>
+          <div class="barrier-sub">Uneven tiles and damaged concrete surfaces</div>
+        </div>
+        <div id="b-card-2" class="barrier-card">
+          <span class="barrier-tag">BARRIER 02</span>
+          <div class="barrier-title">Missing Ramp</div>
+          <div class="barrier-sub">Unusable crossings without kerb cuts</div>
+        </div>
+        <div id="b-card-3" class="barrier-card">
+          <span class="barrier-tag">BARRIER 03</span>
+          <div class="barrier-title">High Kerb</div>
+          <div class="barrier-sub">Abrupt vertical drops blocking wheelchairs</div>
+        </div>
+        <div id="b-card-4" class="barrier-card">
+          <span class="barrier-tag">BARRIER 04</span>
+          <div class="barrier-title">Obstructions</div>
+          <div class="barrier-sub">Construction debris and blocked walkways</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: Introduce RaastaAble (00:18 - 00:27) -->
+    <section id="scene-3" class="scene clip" data-start="18" data-duration="9">
+      <div style="flex: 1;">
+        <div id="s3-logo" class="logo-hero">R</div>
+        <h1>Meet <span class="emerald">RaastaAble</span>.</h1>
+        <p class="lead">
+          Accessibility Intelligence &amp; Wheelchair-Aware Navigation — built natively for Android with offline-first reliability.
+        </p>
+      </div>
+      <div style="flex: 0.9; display: flex; justify-content: center;">
+        <div id="s3-phone" class="phone-frame">
+          <div class="phone-inner">
+            <img src="assets/raastaable-showcase.jpg" alt="RaastaAble native Android home and navigation screens" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4: AI Camera Scanning (00:27 - 00:40) -->
+    <section id="scene-4" class="scene clip" data-start="27" data-duration="13">
+      <div class="scanner-box">
+        <img src="assets/ai-vision-street.jpg" alt="CameraX on-device LiteRT barrier detection" />
+        <div id="s4-scan-bar" class="scan-bar"></div>
+        <div id="s4-box-1" class="det-box kerb">
+          <div class="det-label">stairs_or_high_kerb · 0.84</div>
+        </div>
+        <div id="s4-box-2" class="det-box footpath">
+          <div class="det-label">blocked_footpath · 0.79</div>
+        </div>
+      </div>
+      <div class="pipeline-col">
+        <h2 style="font-size: 46px; margin-bottom: 6px;">See. Detect. <span class="emerald">Understand.</span></h2>
+        <div id="p-step-1" class="pipe-step">
+          <div>
+            <div style="font-weight: 800; font-size: 19px;">CameraX Frame Capture</div>
+            <div style="font-size: 15px; color: var(--muted);">On-device viewfinder + GPS &amp; UTC timestamp</div>
+          </div>
+          <span class="pipe-num">01</span>
+        </div>
+        <div id="p-step-2" class="pipe-step">
+          <div>
+            <div style="font-weight: 800; font-size: 19px;">Tensor Preprocessing</div>
+            <div style="font-size: 15px; color: var(--muted);">224x224 normalization on CPU</div>
+          </div>
+          <span class="pipe-num">02</span>
+        </div>
+        <div id="p-step-3" class="pipe-step">
+          <div>
+            <div style="font-weight: 800; font-size: 19px;">LiteRT MobileNetV3Small</div>
+            <div style="font-size: 15px; color: var(--muted);">1.08 MB quantized model · 12.72 ms CPU</div>
+          </div>
+          <span class="pipe-num">03</span>
+        </div>
+        <div id="p-step-4" class="pipe-step">
+          <div>
+            <div style="font-weight: 800; font-size: 19px;">Candidate Barrier + Fallback</div>
+            <div style="font-size: 15px; color: var(--muted);">Honest confidence + manual reporting</div>
+          </div>
+          <span class="pipe-num">04</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 5: Accessibility Map (00:40 - 00:51) -->
+    <section id="scene-5" class="scene clip" data-start="40" data-duration="11">
+      <div style="flex: 0.88;">
+        <h2>Turn observations into <span class="emerald">map intelligence</span>.</h2>
+        <p class="lead">
+          Street scans and community reports combine into clear accessibility states — never marking unverified roads as safe.
+        </p>
+      </div>
+      <div class="map-panel">
+        <svg viewBox="0 0 760 320" width="100%" height="320">
+          <rect x="0" y="0" width="760" height="320" rx="22" fill="#FFFFFF" stroke="rgba(18,28,34,0.08)" />
+          <path d="M 60 250 L 240 250 L 380 140 L 690 140" fill="none" stroke="#00875A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 240 250 L 440 260 L 690 140" fill="none" stroke="#C9821E" stroke-width="7" stroke-dasharray="12 10" stroke-linecap="round" />
+          <path d="M 140 80 L 380 140 L 540 60" fill="none" stroke="#9AA8B2" stroke-width="6" stroke-dasharray="8 8" stroke-linecap="round" />
+          <g id="m-pin-1">
+            <circle cx="240" cy="250" r="16" fill="#00875A" />
+            <text x="240" y="255" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">✓</text>
+          </g>
+          <g id="m-pin-2">
+            <circle cx="440" cy="260" r="16" fill="#C9821E" />
+            <text x="440" y="265" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">!</text>
+          </g>
+          <g id="m-pin-3">
+            <circle cx="380" cy="140" r="16" fill="#006B66" />
+            <text x="380" y="145" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">✓</text>
+          </g>
+          <g id="m-pin-4">
+            <circle cx="540" cy="60" r="15" fill="#64748B" />
+            <text x="540" y="65" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">?</text>
+          </g>
+        </svg>
+        <div class="legend-row">
+          <div class="legend-chip"><span class="dot" style="background: #00875A;"></span>Verified Accessible</div>
+          <div class="legend-chip"><span class="dot" style="background: #C9821E;"></span>Reported Barrier</div>
+          <div class="legend-chip"><span class="dot" style="background: #64748B;"></span>Unknown / Unverified</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 6: Smart Route Planning (00:51 - 01:04) -->
+    <section id="scene-6" class="scene clip" data-start="51" data-duration="13">
+      <div style="flex: 0.85;">
+        <h2>The shortest route isn't always <span class="emerald">accessible</span>.</h2>
+        <p class="lead">
+          Compare routes scored by kerb ramps, slope, surface condition, and verification freshness.
+        </p>
+      </div>
+      <div class="map-panel">
+        <svg viewBox="0 0 760 240" width="100%" height="240">
+          <path id="r-line-best" d="M 50 180 L 220 180 L 380 70 L 700 70" fill="none" stroke="#00875A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="900" stroke-dashoffset="900" />
+          <path id="r-line-short" d="M 50 180 L 420 195 L 700 70" fill="none" stroke="#C9821E" stroke-width="7" stroke-dasharray="900" stroke-dashoffset="900" stroke-linecap="round" />
+          <path id="r-line-alt" d="M 50 180 L 180 85 L 480 120 L 700 70" fill="none" stroke="#64748B" stroke-width="6" stroke-dasharray="900" stroke-dashoffset="900" stroke-linecap="round" />
+          <circle cx="50" cy="180" r="13" fill="#00875A" />
+          <circle cx="700" cy="70" r="13" fill="#121C22" />
+        </svg>
+        <div class="route-cards">
+          <div id="rc-1" class="r-card best">
+            <div style="font-size: 13px; font-weight: 800; color: var(--emerald);">RECOMMENDED</div>
+            <div style="font-weight: 800; font-size: 21px; margin: 6px 0;">Most Accessible</div>
+            <div style="font-size: 15px; color: var(--muted);">92 / 100 · Step-free ramps</div>
+          </div>
+          <div id="rc-2" class="r-card">
+            <div style="font-size: 13px; font-weight: 800; color: #8F580A;">CAUTION</div>
+            <div style="font-weight: 800; font-size: 21px; margin: 6px 0;">Shortest</div>
+            <div style="font-size: 15px; color: var(--muted);">High kerb reported ahead</div>
+          </div>
+          <div id="rc-3" class="r-card">
+            <div style="font-size: 13px; font-weight: 800; color: #475569;">UNVERIFIED</div>
+            <div style="font-weight: 800; font-size: 21px; margin: 6px 0;">Alternative</div>
+            <div style="font-size: 15px; color: var(--muted);">Contains Unknown segments</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 7: Offline-First + Reporting (01:04 - 01:14) -->
+    <section id="scene-7" class="scene clip" data-start="64" data-duration="10" style="flex-direction: column; align-items: flex-start; justify-content: center;">
+      <div>
+        <h2>Report locally. <span class="emerald">Sync when connected.</span></h2>
+        <p class="lead">Room SQLite v2 keeps every observation safe offline until WorkManager syncs to Firebase.</p>
+      </div>
+      <div class="sync-grid">
+        <div id="sy-1" class="sync-card">
+          <span class="sync-badge">01 · OFFLINE CAPTURE</span>
+          <div style="font-family: 'Manrope', sans-serif; font-size: 26px; font-weight: 800; margin-bottom: 10px;">Saved to Room v2</div>
+          <div style="font-size: 18px; color: var(--muted); line-height: 1.5;">UUID-keyed observations, consent flags, and mobility settings persist locally with zero network dependency.</div>
+        </div>
+        <div id="sy-2" class="sync-card">
+          <span class="sync-badge">02 · RETRY QUEUE</span>
+          <div style="font-family: 'Manrope', sans-serif; font-size: 26px; font-weight: 800; margin-bottom: 10px;">WorkManager Sync</div>
+          <div style="font-size: 18px; color: var(--muted); line-height: 1.5;">Automatic background retries recover cleanly from interrupted uploads without duplicate submissions.</div>
+        </div>
+        <div id="sy-3" class="sync-card">
+          <span class="sync-badge">03 · MODERATED CLOUD</span>
+          <div style="font-family: 'Manrope', sans-serif; font-size: 26px; font-weight: 800; margin-bottom: 10px;">Verified Community</div>
+          <div style="font-size: 18px; color: var(--muted); line-height: 1.5;">Owner-scoped Firestore rules protect private data while moderated reports strengthen public maps.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 8: Closing (01:14 - 01:30) -->
+    <section id="scene-8" class="scene clip" data-start="74" data-duration="16">
+      <div style="flex: 1.05;">
+        <h1>RaastaAble — <span class="emerald">An Inclusive India</span>.</h1>
+        <p class="lead">
+          Making accessibility visible, navigation informed, and everyday urban journeys more independent.
+        </p>
+        <div class="closing-badges">
+          <div class="pill-cta">Accessible Routes</div>
+          <div class="pill-event">iQOO Builders Cup — India Edition</div>
+        </div>
+      </div>
+      <div class="photo-frame" style="flex: 0.95; height: 610px;">
+        <img id="s8-img" src="assets/community-wheelchair.jpg" alt="Wheelchair user traveling along an accessible urban walkway" />
+      </div>
+    </section>
+
+    <!-- Synchronized Lower-Third Captions -->
+    <footer id="caption-bar" class="clip" data-start="0" data-duration="90">
+      <div id="caption-text" class="caption-box">Every journey begins with a simple question: Can I get there?</div>
+      <div class="progress-track">
+        <div id="progress-fill"></div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const stageLabel = document.getElementById('stage-label');
+    const captionText = document.getElementById('caption-text');
+
+    const stages = [
+      { t: 0, label: '01 / Every Journey Should Be Accessible' },
+      { t: 8, label: '02 / The Urban Accessibility Gap' },
+      { t: 18, label: '03 / Meet RaastaAble' },
+      { t: 27, label: '04 / See. Detect. Understand.' },
+      { t: 40, label: '05 / Accessibility Map Intelligence' },
+      { t: 51, label: '06 / Smart Route Planning' },
+      { t: 64, label: '07 / Offline-First + Reporting' },
+      { t: 74, label: '08 / Accessible Routes · An Inclusive India' }
+    ];
+
+    const captions = [
+      { t: 0.0, text: 'Every journey begins with a simple question: Can I get there?' },
+      { t: 3.8, text: 'For millions with mobility challenges, the path itself can become the biggest obstacle.' },
+      { t: 8.0, text: 'Broken footpaths. Missing ramps. High kerbs. Unexpected obstructions.' },
+      { t: 12.2, text: 'Traditional navigation shows where to go, but often cannot tell us whether the route is accessible.' },
+      { t: 18.0, text: 'Introducing RaastaAble — an AI-powered accessibility intelligence and navigation platform.' },
+      { t: 27.0, text: 'With computer vision, RaastaAble aims to identify potential street-level barriers using a smartphone camera.' },
+      { t: 33.5, text: 'It combines detection results with location and time context, helping users understand their surroundings.' },
+      { t: 40.0, text: 'These observations become part of a location-based accessibility map, uniting street conditions and community.' },
+      { t: 51.0, text: 'Instead of distance alone, RaastaAble evaluates accessibility conditions based on your mobility needs.' },
+      { t: 58.5, text: 'Because the shortest route is not always the most accessible.' },
+      { t: 64.0, text: 'With offline-first reporting, observations save locally and synchronize when connectivity returns.' },
+      { t: 74.0, text: 'Making accessibility more visible, navigation more informed, and everyday journeys more inclusive.' },
+      { t: 81.5, text: 'RaastaAble. Accessible Routes. An Inclusive India. iQOO Builders Cup — India Edition.' }
+    ];
+
+    function syncText(time) {
+      let curStage = stages[0].label;
+      for (const s of stages) {
+        if (time >= s.t) curStage = s.label;
+      }
+      stageLabel.textContent = curStage;
+
+      let curCap = captions[0].text;
+      for (const c of captions) {
+        if (time >= c.t) curCap = c.text;
+      }
+      captionText.textContent = curCap;
+    }
+
+    tl.eventCallback('onUpdate', () => syncText(tl.time()));
+    tl.to('#progress-fill', { width: '100%', duration: 90, ease: 'none' }, 0);
+
+    // Scene 1 (0 - 8s)
+    tl.to('#scene-1', { opacity: 1, duration: 0.45 }, 0)
+      .from('#scene-1 h1', { y: 32, opacity: 0, duration: 0.7, ease: 'power3.out' }, 0.2)
+      .from('#scene-1 .lead', { y: 22, opacity: 0, duration: 0.65, ease: 'power3.out' }, 0.45)
+      .fromTo('#s1-img', { scale: 1.09 }, { scale: 1.0, duration: 7.8, ease: 'none' }, 0)
+      .to('#scene-1', { opacity: 0, duration: 0.4 }, 7.6);
+
+    // Scene 2 (8 - 18s)
+    tl.to('#scene-2', { opacity: 1, duration: 0.4 }, 8)
+      .from(['#b-card-1', '#b-card-2', '#b-card-3', '#b-card-4'], {
+        y: 28, opacity: 0, duration: 0.5, stagger: 0.55, ease: 'power2.out'
+      }, 8.3)
+      .to('#scene-2', { opacity: 0, duration: 0.4 }, 17.6);
+
+    // Scene 3 (18 - 27s)
+    tl.to('#scene-3', { opacity: 1, duration: 0.4 }, 18)
+      .from('#s3-logo', { scale: 0.75, opacity: 0, duration: 0.6, ease: 'back.out(1.6)' }, 18.2)
+      .from('#s3-phone', { y: 50, scale: 0.94, opacity: 0, duration: 0.85, ease: 'power3.out' }, 18.6)
+      .to('#scene-3', { opacity: 0, duration: 0.4 }, 26.6);
+
+    // Scene 4 (27 - 40s)
+    tl.to('#scene-4', { opacity: 1, duration: 0.4 }, 27)
+      .fromTo('#s4-scan-bar', { y: 0 }, { y: 510, duration: 3.2, ease: 'sine.inOut' }, 27.5)
+      .to('#s4-scan-bar', { y: 30, duration: 3.2, ease: 'sine.inOut' }, 30.7)
+      .from('#s4-box-1', { scale: 0.85, opacity: 0, duration: 0.45, ease: 'back.out(1.6)' }, 28.8)
+      .from('#s4-box-2', { scale: 0.85, opacity: 0, duration: 0.45, ease: 'back.out(1.6)' }, 29.8)
+      .from(['#p-step-1', '#p-step-2', '#p-step-3', '#p-step-4'], {
+        x: 32, opacity: 0, duration: 0.5, stagger: 0.7, ease: 'power2.out'
+      }, 28.2)
+      .to('#scene-4', { opacity: 0, duration: 0.4 }, 39.6);
+
+    // Scene 5 (40 - 51s)
+    tl.to('#scene-5', { opacity: 1, duration: 0.4 }, 40)
+      .from(['#m-pin-1', '#m-pin-2', '#m-pin-3', '#m-pin-4'], {
+        scale: 0, opacity: 0, duration: 0.45, stagger: 0.45, transformOrigin: 'center center', ease: 'back.out(1.8)'
+      }, 40.6)
+      .to('#scene-5', { opacity: 0, duration: 0.4 }, 50.6);
+
+    // Scene 6 (51 - 64s)
+    tl.to('#scene-6', { opacity: 1, duration: 0.4 }, 51)
+      .to('#r-line-best', { strokeDashoffset: 0, duration: 2.0, ease: 'power2.inOut' }, 51.5)
+      .to('#r-line-short', { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut' }, 52.3)
+      .to('#r-line-alt', { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut' }, 53.1)
+      .from(['#rc-1', '#rc-2', '#rc-3'], {
+        y: 26, opacity: 0, duration: 0.5, stagger: 0.45, ease: 'power2.out'
+      }, 54.5)
+      .to('#scene-6', { opacity: 0, duration: 0.4 }, 63.6);
+
+    // Scene 7 (64 - 74s)
+    tl.to('#scene-7', { opacity: 1, duration: 0.4 }, 64)
+      .from(['#sy-1', '#sy-2', '#sy-3'], {
+        y: 34, opacity: 0, duration: 0.55, stagger: 0.65, ease: 'power3.out'
+      }, 64.4)
+      .to('#scene-7', { opacity: 0, duration: 0.4 }, 73.6);
+
+    // Scene 8 (74 - 90s)
+    tl.to('#scene-8', { opacity: 1, duration: 0.5 }, 74)
+      .from('#scene-8 h1', { y: 30, opacity: 0, duration: 0.7, ease: 'power3.out' }, 74.3)
+      .from('.closing-badges', { y: 20, opacity: 0, duration: 0.6, ease: 'power2.out' }, 75.2)
+      .fromTo('#s8-img', { scale: 1.08 }, { scale: 1.0, duration: 15.5, ease: 'none' }, 74);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['main'] = tl;
+  </script>
+</body>
+</html>

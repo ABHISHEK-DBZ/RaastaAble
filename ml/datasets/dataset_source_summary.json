@@ -1,0 +1,25 @@
+{
+  "source": "Project Sidewalk (Hugging Face, MIT License)",
+  "counts": {
+    "blocked_footpath": {
+      "train": 99,
+      "val": 25,
+      "test": 25
+    },
+    "broken_surface": {
+      "train": 100,
+      "val": 25,
+      "test": 25
+    },
+    "missing_or_unusable_ramp": {
+      "train": 100,
+      "val": 25,
+      "test": 25
+    },
+    "accessible_curb_ramp": {
+      "train": 100,
+      "val": 25,
+      "test": 25
+    }
+  }
+}

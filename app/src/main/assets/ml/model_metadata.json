@@ -1,0 +1,20 @@
+{
+  "status": "exported",
+  "model_file": "raastaable_barriers.tflite",
+  "version": "1.0.0-projectsidewalk",
+  "sha256": "d033be7dee42726b1a39dea66e008f70873536c03dc96c44755397eccc655aed",
+  "size_bytes": 1135968,
+  "input_shape": [
+    1,
+    224,
+    224,
+    3
+  ],
+  "classes": [
+    "blocked_footpath",
+    "broken_surface",
+    "missing_or_unusable_ramp",
+    "accessible_curb_ramp"
+  ],
+  "generated_at_utc": 1797245607
+}

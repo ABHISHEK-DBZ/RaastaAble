@@ -1,0 +1,4 @@
+blocked_footpath
+broken_surface
+missing_or_unusable_ramp
+accessible_curb_ramp
